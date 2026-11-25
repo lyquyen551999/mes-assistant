@@ -1,0 +1,73 @@
+MACHINES = [
+    {"machine_code": "CNC-01", "name": "3-axis CNC milling machine", "location": "Workshop A - Line 1"},
+    {"machine_code": "CNC-02", "name": "CNC lathe", "location": "Workshop A - Line 2"},
+    {"machine_code": "PRESS-01", "name": "100-ton hydraulic press", "location": "Workshop B - Press area"},
+    {"machine_code": "WELD-01", "name": "MIG welding robot", "location": "Workshop B - Welding area"},
+]
+
+INCIDENTS = [
+    {
+        "machine_code": "CNC-01",
+        "reported_by": "Nguyen Van An",
+        "description": "Workpiece clamped off-centre, machine stopped mid-cycle",
+        "started_at": "2026-10-03 01:30",
+        "resolved_at": "2026-10-03 03:30",
+        "status": "resolved",
+    },
+    {
+        "machine_code": "PRESS-01",
+        "reported_by": "Tran Thi Binh",
+        "description": "Hydraulic oil leak at the main cylinder",
+        "started_at": "2026-10-09 06:15",
+        "resolved_at": "2026-10-09 12:15",
+        "status": "resolved",
+    },
+    {
+        "machine_code": "CNC-02",
+        "reported_by": "Le Van Cuong",
+        "description": "Spindle overheating, temperature alarm",
+        "started_at": "2026-10-17 03:00",
+        "resolved_at": "2026-10-17 07:00",
+        "status": "resolved",
+    },
+    {
+        "machine_code": "WELD-01",
+        "reported_by": "Pham Thi Dung",
+        "description": "Wire feed too fast, weld seam is rough",
+        "started_at": "2026-10-25 08:45",
+        "resolved_at": "2026-10-25 09:45",
+        "status": "resolved",
+    },
+    {
+        "machine_code": "CNC-01",
+        "reported_by": "Nguyen Van An",
+        "description": "Milling cutter broke, part surface scratched",
+        "started_at": "2026-11-04 02:00",
+        "resolved_at": "2026-11-04 05:00",
+        "status": "resolved",
+    },
+    {
+        "machine_code": "PRESS-01",
+        "reported_by": "Tran Thi Binh",
+        "description": "Safety light curtain sensor gives a false alarm",
+        "started_at": "2026-11-12 07:30",
+        "resolved_at": "2026-11-12 12:30",
+        "status": "resolved",
+    },
+    {
+        "machine_code": "CNC-02",
+        "reported_by": "Le Van Cuong",
+        "description": "Strong vibration at high feed rate, suspected worn bearing",
+        "started_at": "2026-11-18 04:20",
+        "resolved_at": None,
+        "status": "in_progress",
+    },
+    {
+        "machine_code": "WELD-01",
+        "reported_by": "Pham Thi Dung",
+        "description": "Robot stopped suddenly, encoder error on axis 3",
+        "started_at": "2026-11-20 09:10",
+        "resolved_at": None,
+        "status": "open",
+    },
+]
