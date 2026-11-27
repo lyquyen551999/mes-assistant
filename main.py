@@ -3,6 +3,8 @@ import ollama
 from fastapi import FastAPI
 from pydantic import BaseModel
 
+from mes_tools import AVAILABLE, TOOLS
+
 # Create the application instance
 app = FastAPI()
 
@@ -21,8 +23,19 @@ def health():
 # Chat: send the user's message to local llama3.2 and return its reply
 @app.post("/chat")
 def chat(req: ChatRequest):
-    response = ollama.chat(
-        model="llama3.2",
-        messages=[{"role": "user", "content": req.message}],
-    )
+    messages = [{"role": "user", "content": req.message}]
+    response = ollama.chat(model="llama3.2", messages=messages, tools=TOOLS)
+
+    # If the model asked for tools, run them and send the results back
+    tool_calls = response["message"].get("tool_calls")
+    if tool_calls:
+        messages.append(response["message"])
+        for call in tool_calls:
+            func = AVAILABLE[call.function.name]
+            result = func(**call.function.arguments)
+            messages.append(
+                {"role": "tool", "tool_name": call.function.name, "content": str(result)}
+            )
+        response = ollama.chat(model="llama3.2", messages=messages)
+
     return {"reply": response["message"]["content"]}
