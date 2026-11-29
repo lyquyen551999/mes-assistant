@@ -1,4 +1,6 @@
 # Tests for the FastAPI app in main.py
+from types import SimpleNamespace
+
 from fastapi.testclient import TestClient
 
 import main
@@ -31,3 +33,26 @@ def test_chat(monkeypatch):
 def test_chat_missing_message():
     response = client.post("/chat", json={})
     assert response.status_code == 422
+
+
+# POST /chat where the model asks for a tool: the tool runs, then the model answers
+def test_chat_with_tool_call(monkeypatch):
+    # Every call to the fake ollama.chat is recorded here
+    calls = []
+
+    # First call (with tools) asks for get_open_incidents; second call returns the answer
+    def fake_chat(**kwargs):
+        calls.append(kwargs)
+        if "tools" in kwargs:
+            call = SimpleNamespace(
+                function=SimpleNamespace(name="get_open_incidents", arguments={})
+            )
+            return {"message": {"tool_calls": [call]}}
+        return {"message": {"content": "CNC-02 and WELD-01 are open"}}
+
+    monkeypatch.setattr(main.ollama, "chat", fake_chat)
+    response = client.post("/chat", json={"message": "Which incidents are open?"})
+    assert response.status_code == 200
+    assert response.json() == {"reply": "CNC-02 and WELD-01 are open"}
+    assert len(calls) == 2
+    assert calls[1]["messages"][-1]["role"] == "tool"
