@@ -1,4 +1,4 @@
-from mes_tools import AVAILABLE, get_open_incidents
+from mes_tools import AVAILABLE, get_incidents_by_machine, get_open_incidents
 
 
 def test_get_open_incidents():
@@ -9,3 +9,13 @@ def test_get_open_incidents():
 
 def test_available_runs_by_name():
     assert len(AVAILABLE["get_open_incidents"]()) == 2
+
+
+def test_get_incidents_by_machine_cnc02():
+    result = get_incidents_by_machine("CNC-02")
+    assert len(result) > 0
+    assert all(incident["machine_code"] == "CNC-02" for incident in result)
+
+
+def test_get_incidents_by_machine_unknown():
+    assert get_incidents_by_machine("ABC") == []

@@ -10,6 +10,15 @@ def get_open_incidents():
     return result
 
 
+def get_incidents_by_machine(machine_code):
+    """Return all incidents whose machine_code equals the given machine_code."""
+    result = []
+    for incident in INCIDENTS:
+        if incident["machine_code"] == machine_code:
+            result.append(incident)
+    return result
+
+
 TOOLS = [
     {
         "type": "function",
