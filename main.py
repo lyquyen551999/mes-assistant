@@ -20,11 +20,14 @@ def health():
     return {"status": "ok"}
 
 
+MODEL = "qwen2.5:3b"
+
+
 # Chat: send the user's message to local llama3.2 and return its reply
 @app.post("/chat")
 def chat(req: ChatRequest):
     messages = [{"role": "user", "content": req.message}]
-    response = ollama.chat(model="llama3.2", messages=messages, tools=TOOLS, options={"temperature": 0})
+    response = ollama.chat(model=MODEL, messages=messages, tools=TOOLS, options={"temperature": 0})
 
     # If the model asked for tools, run them and send the results back
     tool_calls = response["message"].get("tool_calls")
@@ -38,6 +41,6 @@ def chat(req: ChatRequest):
             messages.append(
                 {"role": "tool", "tool_name": call.function.name, "content": str(result)}
             )
-        response = ollama.chat(model="llama3.2", messages=messages, options={"temperature": 0})
+        response = ollama.chat(model=MODEL, messages=messages, options={"temperature": 0})
 
     return {"reply": response["message"]["content"], "tools_used": tools_used}
