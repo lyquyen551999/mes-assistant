@@ -1,3 +1,5 @@
+import sys
+
 from fastapi.testclient import TestClient
 
 from main import app
@@ -18,15 +20,20 @@ def grade(case, reply, tools_used):
     return problems
 
 
+def check_case(client, case):
+    response = client.post("/chat", json={"message": case["question"]})
+    data = response.json()
+    reply = data["reply"]
+    tools_used = data["tools_used"]
+    problems = grade(case, reply, tools_used)
+    return problems, reply, tools_used
+
+
 def run_all():
     client = TestClient(app)
     passed = 0
     for case in CASES:
-        response = client.post("/chat", json={"message": case["question"]})
-        data = response.json()
-        reply = data["reply"]
-        tools_used = data["tools_used"]
-        problems = grade(case, reply, tools_used)
+        problems, reply, tools_used = check_case(client, case)
         if problems:
             print("FAIL", case["question"])
             print("    tools_used: " + str(tools_used))
@@ -40,5 +47,25 @@ def run_all():
     print(f"Result: {passed}/{len(CASES)} passed")
 
 
+def run_many(times=5):
+    client = TestClient(app)
+    counts = []
+    for case in CASES:
+        k = 0
+        for _ in range(times):
+            problems, reply, tools_used = check_case(client, case)
+            if not problems:
+                k += 1
+        counts.append((case["question"], k))
+    total = 0
+    for question, k in counts:
+        print(f"{k}/{times}  {question}")
+        total += k
+    print(f"Overall: {total}/{len(CASES) * times} passed")
+
+
 if __name__ == "__main__":
-    run_all()
+    if len(sys.argv) > 1 and sys.argv[1] == "many":
+        run_many()
+    else:
+        run_all()
