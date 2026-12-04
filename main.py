@@ -1,4 +1,6 @@
 # Minimal FastAPI app with a health check and a chat endpoint
+from pathlib import Path
+
 import ollama
 from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
@@ -18,13 +20,7 @@ class ChatRequest(BaseModel):
 # Home page: a minimal HTML page with the app's heading
 @app.get("/", response_class=HTMLResponse)
 def home():
-    return (
-        "<!DOCTYPE html><html><body><h1>MES Assistant</h1>"
-        '<input type="text" id="question">'
-        '<button id="send">Send</button>'
-        '<div id="reply"></div>'
-        "</body></html>"
-    )
+    return (Path(__file__).parent / "index.html").read_text(encoding="utf-8")
 
 
 # Health check: lets clients verify the service is running
