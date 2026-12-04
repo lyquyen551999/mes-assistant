@@ -36,3 +36,13 @@ def test_cosine_perpendicular():
 
 def test_cosine_opposite_direction():
     assert rag.cosine_similarity([1, 0], [-1, 0]) == -1.0
+
+
+def test_search_returns_most_similar_chunk(monkeypatch):
+    def fake_embed_text(text):
+        return [1, 0] if "spindle" in text.lower() else [0, 1]
+
+    monkeypatch.setattr(rag, "embed_text", fake_embed_text)
+    chunks = ["## 1. Spindle overheating", "## 2. Oil leak"]
+    result = rag.search("My spindle is hot", chunks, top_k=1)
+    assert result == ["## 1. Spindle overheating"]

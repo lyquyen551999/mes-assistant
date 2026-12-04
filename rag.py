@@ -24,3 +24,13 @@ def cosine_similarity(a, b):
     norm_a = math.sqrt(sum(x * x for x in a))
     norm_b = math.sqrt(sum(y * y for y in b))
     return dot / (norm_a * norm_b)
+
+
+def search(question, chunks, top_k=2):
+    question_vector = embed_text(question)
+    scored = []
+    for chunk in chunks:
+        score = cosine_similarity(question_vector, embed_text(chunk))
+        scored.append((score, chunk))
+    scored.sort(reverse=True)
+    return [chunk for score, chunk in scored[:top_k]]
