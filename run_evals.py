@@ -52,14 +52,20 @@ def run_many(times=5):
     counts = []
     for case in CASES:
         k = 0
+        reasons = {}
         for _ in range(times):
             problems, reply, tools_used = check_case(client, case)
             if not problems:
                 k += 1
-        counts.append((case["question"], k))
+            else:
+                for problem in problems:
+                    reasons[problem] = reasons.get(problem, 0) + 1
+        counts.append((case["question"], k, reasons))
     total = 0
-    for question, k in counts:
+    for question, k, reasons in counts:
         print(f"{k}/{times}  {question}")
+        for problem, n in reasons.items():
+            print(f"    {n}x {problem}")
         total += k
     print(f"Overall: {total}/{len(CASES) * times} passed")
 
