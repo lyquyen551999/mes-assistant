@@ -56,7 +56,7 @@ TOOLS = [
         "type": "function",
         "function": {
             "name": "search_sop",
-            "description": "Look up the standard operating procedure (SOP) steps for a problem or task. Use it for how-to and procedure questions, not for incident data.",
+            "description": "Look up the standard operating procedure (SOP) for any question about what to do, how to fix, check or handle a problem on a machine, or how to perform a routine task. Use it for procedure and troubleshooting questions, not for incident data.",
             "parameters": {
                 "type": "object",
                 "properties": {
