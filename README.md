@@ -62,3 +62,17 @@ This needs Ollama running, with the two models above pulled.
 ```
 
 The second command runs each case five times and prints a pass rate per case.
+
+## Evaluation results
+
+The evaluation suite has 8 cases. On the first six cases, `llama3.2` passed 20 of 30 runs and `qwen2.5:3b` passed 30 of 30, which is why the app uses `qwen2.5:3b`. With the current 8 cases, `qwen2.5:3b` passes 40 of 40 runs at temperature 0; because temperature 0 makes the five repeated runs nearly identical, this is closer to 8 independent trials than 40.
+
+## Known limitations
+
+- The evaluation set is small (8 cases) and checks the tool used plus words the reply must or must not contain, not whether the whole answer is correct.
+- The `LASER-01` case only catches invented incidents that contain certain forbidden words, and an empty reply would pass it.
+- The 3B model sometimes summarises wrongly (for example, it said two open incidents were both "in progress" when one was "open"), and because the SOP search returns two sections, an answer may include a second, unrelated procedure.
+- The web page shows markdown symbols such as `**` literally, and its JavaScript has no automated tests.
+- The data is a small fixed sample in `mes_data.py` and the SOP is a short demo document, not a real database.
+- The app has no authentication and is a demo, not production software.
+- The Docker setup was tested only on Docker Desktop for Windows, and its image also contains pytest because `requirements.txt` is a full pip freeze.
