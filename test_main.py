@@ -16,6 +16,9 @@ def test_home_page():
     assert response.status_code == 200
     assert "text/html" in response.headers["content-type"]
     assert "MES Assistant" in response.text
+    assert 'id="question"' in response.text
+    assert 'id="send"' in response.text
+    assert 'id="reply"' in response.text
 
 
 # GET /health should return 200 and {"status": "ok"}
