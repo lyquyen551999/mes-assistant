@@ -1,4 +1,5 @@
 from mes_data import INCIDENTS
+from rag import load_chunks, search
 
 
 def get_open_incidents():
@@ -17,6 +18,12 @@ def get_incidents_by_machine(machine_code):
         if incident["machine_code"] == machine_code:
             result.append(incident)
     return result
+
+
+def search_sop(question):
+    """Return the 2 SOP chunks closest to the question, joined by a blank line."""
+    best = search(question, load_chunks(), top_k=2)
+    return "\n\n".join(best)
 
 
 TOOLS = [
