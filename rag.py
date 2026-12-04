@@ -46,5 +46,5 @@ def ask_sop(question, top_k=2):
         + "\n\nQuestion: "
         + question
     )
-    response = ollama.chat(model="llama3.2", messages=[{"role": "user", "content": prompt}])
+    response = ollama.chat(model="qwen2.5:3b", messages=[{"role": "user", "content": prompt}])
     return response["message"]["content"]
