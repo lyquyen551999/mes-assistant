@@ -23,7 +23,7 @@ def health():
 MODEL = "qwen2.5:3b"
 
 
-# Chat: send the user's message to local llama3.2 and return its reply
+# Chat: send the user's message to the local model set in MODEL and return its reply
 @app.post("/chat")
 def chat(req: ChatRequest):
     messages = [{"role": "user", "content": req.message}]
