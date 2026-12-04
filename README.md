@@ -30,3 +30,35 @@ python -m venv .venv
 ```
 
 Then open http://127.0.0.1:8000/ in your browser.
+
+## Run with Docker
+
+This needs Docker Desktop. Ollama must already be running on the host machine, with the two models above pulled.
+
+```powershell
+docker build -t mes-assistant .
+docker run --rm -p 8000:8000 -e OLLAMA_HOST=http://host.docker.internal:11434 mes-assistant
+```
+
+Inside the container, `localhost` is the container itself, so `OLLAMA_HOST` points the app at Ollama on the host through `host.docker.internal`. This was tested on Docker Desktop for Windows.
+
+Then open http://127.0.0.1:8000/ in your browser.
+
+## Run the tests
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+The tests do not need Ollama running, because every test that would reach Ollama replaces `ollama.chat`, `ollama.embed` or the search function with a fake.
+
+## Run the evaluations
+
+This needs Ollama running, with the two models above pulled.
+
+```powershell
+.\.venv\Scripts\python.exe run_evals.py
+.\.venv\Scripts\python.exe run_evals.py many
+```
+
+The second command runs each case five times and prints a pass rate per case.
