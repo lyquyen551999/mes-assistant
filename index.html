@@ -5,5 +5,11 @@
 <input type="text" id="question">
 <button id="send">Send</button>
 <div id="reply"></div>
+<script>
+document.getElementById("send").addEventListener("click", function () {
+  const question = document.getElementById("question").value;
+  document.getElementById("reply").textContent = "You asked: " + question;
+});
+</script>
 </body>
 </html>

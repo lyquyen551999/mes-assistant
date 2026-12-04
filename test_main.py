@@ -19,6 +19,7 @@ def test_home_page():
     assert 'id="question"' in response.text
     assert 'id="send"' in response.text
     assert 'id="reply"' in response.text
+    assert '<script>' in response.text
 
 
 # GET /health should return 200 and {"status": "ok"}
