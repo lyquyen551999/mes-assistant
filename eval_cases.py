@@ -35,4 +35,10 @@ CASES = [
         "must_contain": ["absorbent", "hydraulic pump"],
         "must_not_contain": ["drill press", "router"],
     },
+    {
+        "question": "My CNC lathe spindle is getting really hot. How do I fix it?",
+        "expected_tool": "search_sop",
+        "must_contain": ["feed hold", "15 minutes"],
+        "must_not_contain": ["drill press", "router"],
+    },
 ]
