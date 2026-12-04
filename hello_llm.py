@@ -1,9 +1,9 @@
 # Minimal example: ask a local Ollama model one question
 import ollama
 
-# Send a single user message to the llama3.2 model
+# Send a single user message to the local model
 response = ollama.chat(
-    model="llama3.2",
+    model="qwen2.5:3b",
     messages=[
         {
             "role": "user",
