@@ -19,3 +19,9 @@ def test_get_incidents_by_machine_cnc02():
 
 def test_get_incidents_by_machine_unknown():
     assert get_incidents_by_machine("ABC") == []
+
+
+def test_available_runs_get_incidents_by_machine_with_arguments():
+    arguments = {"machine_code": "CNC-02"}
+    result = AVAILABLE["get_incidents_by_machine"](**arguments)
+    assert len(result) > 0
