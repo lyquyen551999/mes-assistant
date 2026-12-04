@@ -34,3 +34,17 @@ def search(question, chunks, top_k=2):
         scored.append((score, chunk))
     scored.sort(reverse=True)
     return [chunk for score, chunk in scored[:top_k]]
+
+
+def ask_sop(question, top_k=2):
+    chunks = load_chunks()
+    best = search(question, chunks, top_k=top_k)
+    context = "\n\n".join(best)
+    prompt = (
+        "Answer using only the SOP text below. If the answer is not there, say you don't know.\n\nSOP:\n"
+        + context
+        + "\n\nQuestion: "
+        + question
+    )
+    response = ollama.chat(model="llama3.2", messages=[{"role": "user", "content": prompt}])
+    return response["message"]["content"]

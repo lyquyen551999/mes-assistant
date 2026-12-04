@@ -46,3 +46,21 @@ def test_search_returns_most_similar_chunk(monkeypatch):
     chunks = ["## 1. Spindle overheating", "## 2. Oil leak"]
     result = rag.search("My spindle is hot", chunks, top_k=1)
     assert result == ["## 1. Spindle overheating"]
+
+
+def test_ask_sop_puts_best_chunks_in_prompt(monkeypatch):
+    calls = []
+
+    def fake_search(question, chunks, top_k=2):
+        return ["## 1. Spindle overheating", "## 2. Oil leak"]
+
+    def fake_chat(**kwargs):
+        calls.append(kwargs)
+        return {"message": {"content": "fake answer"}}
+
+    monkeypatch.setattr(rag, "search", fake_search)
+    monkeypatch.setattr(rag.ollama, "chat", fake_chat)
+    assert rag.ask_sop("My spindle is hot") == "fake answer"
+    prompt = calls[0]["messages"][0]["content"]
+    assert "## 1. Spindle overheating" in prompt
+    assert "My spindle is hot" in prompt
