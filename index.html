@@ -4,11 +4,23 @@
 <h1>MES Assistant</h1>
 <input type="text" id="question">
 <button id="send">Send</button>
-<div id="reply"></div>
+<div id="reply" style="white-space: pre-wrap"></div>
 <script>
-document.getElementById("send").addEventListener("click", function () {
+document.getElementById("send").addEventListener("click", async function () {
   const question = document.getElementById("question").value;
-  document.getElementById("reply").textContent = "You asked: " + question;
+  const reply = document.getElementById("reply");
+  reply.textContent = "Thinking...";
+  const response = await fetch("/chat", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({message: question})
+  });
+  if (!response.ok) {
+    reply.textContent = "Error: " + response.status;
+    return;
+  }
+  const data = await response.json();
+  reply.textContent = data.reply + "\n\nTools used: " + data.tools_used.join(", ");
 });
 </script>
 </body>
