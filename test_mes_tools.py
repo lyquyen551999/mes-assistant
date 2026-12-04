@@ -1,5 +1,5 @@
 import mes_tools
-from mes_tools import AVAILABLE, get_incidents_by_machine, get_open_incidents
+from mes_tools import AVAILABLE, TOOLS, get_incidents_by_machine, get_open_incidents
 
 
 def test_get_open_incidents():
@@ -34,3 +34,17 @@ def test_search_sop_joins_best_chunks(monkeypatch):
 
     monkeypatch.setattr(mes_tools, "search", fake_search)
     assert mes_tools.search_sop("spindle") == "## 1. A\n\n## 2. B"
+
+
+def test_tools_lists_search_sop():
+    names = [tool["function"]["name"] for tool in TOOLS]
+    assert "search_sop" in names
+
+
+def test_available_runs_search_sop(monkeypatch):
+    def fake_search(question, chunks, top_k=2):
+        return ["## 1. A"]
+
+    monkeypatch.setattr(mes_tools, "search", fake_search)
+    arguments = {"question": "spindle"}
+    assert AVAILABLE["search_sop"](**arguments) == "## 1. A"

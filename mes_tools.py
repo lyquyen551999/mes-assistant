@@ -52,9 +52,27 @@ TOOLS = [
             },
         },
     },
+    {
+        "type": "function",
+        "function": {
+            "name": "search_sop",
+            "description": "Look up the standard operating procedure (SOP) steps for a problem or task. Use it for how-to and procedure questions, not for incident data.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "question": {
+                        "type": "string",
+                        "description": "The question about a procedure, for example: What should I do when the spindle overheats?",
+                    }
+                },
+                "required": ["question"],
+            },
+        },
+    },
 ]
 
 AVAILABLE = {
     "get_open_incidents": get_open_incidents,
     "get_incidents_by_machine": get_incidents_by_machine,
+    "search_sop": search_sop,
 }
