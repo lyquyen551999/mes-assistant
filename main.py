@@ -28,9 +28,11 @@ def chat(req: ChatRequest):
 
     # If the model asked for tools, run them and send the results back
     tool_calls = response["message"].get("tool_calls")
+    tools_used = []
     if tool_calls:
         messages.append(response["message"])
         for call in tool_calls:
+            tools_used.append(call.function.name)
             func = AVAILABLE[call.function.name]
             result = func(**call.function.arguments)
             messages.append(
@@ -38,4 +40,4 @@ def chat(req: ChatRequest):
             )
         response = ollama.chat(model="llama3.2", messages=messages)
 
-    return {"reply": response["message"]["content"]}
+    return {"reply": response["message"]["content"], "tools_used": tools_used}

@@ -26,7 +26,8 @@ def test_chat(monkeypatch):
     monkeypatch.setattr(main.ollama, "chat", fake_chat)
     response = client.post("/chat", json={"message": "hi"})
     assert response.status_code == 200
-    assert response.json() == {"reply": "fake reply"}
+    assert response.json()["reply"] == "fake reply"
+    assert response.json()["tools_used"] == []
 
 
 # POST /chat without "message" should fail validation with 422
@@ -53,6 +54,7 @@ def test_chat_with_tool_call(monkeypatch):
     monkeypatch.setattr(main.ollama, "chat", fake_chat)
     response = client.post("/chat", json={"message": "Which incidents are open?"})
     assert response.status_code == 200
-    assert response.json() == {"reply": "CNC-02 and WELD-01 are open"}
+    assert response.json()["reply"] == "CNC-02 and WELD-01 are open"
+    assert response.json()["tools_used"] == ["get_open_incidents"]
     assert len(calls) == 2
     assert calls[1]["messages"][-1]["role"] == "tool"
