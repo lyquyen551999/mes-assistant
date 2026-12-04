@@ -41,4 +41,10 @@ CASES = [
         "must_contain": ["feed hold", "15 minutes"],
         "must_not_contain": ["drill press", "router"],
     },
+    {
+        "question": "What incidents has machine LASER-01 had?",
+        "expected_tool": "get_incidents_by_machine",
+        "must_contain": [],
+        "must_not_contain": ["spindle", "vibration", "encoder", "wire feed", "milling cutter", "light curtain", "hydraulic"],
+    },
 ]
