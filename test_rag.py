@@ -24,3 +24,15 @@ def test_embed_text_returns_first_vector(monkeypatch):
     monkeypatch.setattr(rag.ollama, "embed", fake_embed)
     assert rag.embed_text("hello") == [0.1, 0.2, 0.3]
     assert calls[0]["input"] == "hello"
+
+
+def test_cosine_same_direction():
+    assert rag.cosine_similarity([1, 0], [2, 0]) == 1.0
+
+
+def test_cosine_perpendicular():
+    assert rag.cosine_similarity([1, 0], [0, 1]) == 0.0
+
+
+def test_cosine_opposite_direction():
+    assert rag.cosine_similarity([1, 0], [-1, 0]) == -1.0
