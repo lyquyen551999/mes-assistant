@@ -1,6 +1,7 @@
 # Minimal FastAPI app with a health check and a chat endpoint
 import ollama
 from fastapi import FastAPI
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 
 from mes_tools import AVAILABLE, TOOLS
@@ -12,6 +13,12 @@ app = FastAPI()
 # Request body for /chat: {"message": "<text>"}
 class ChatRequest(BaseModel):
     message: str
+
+
+# Home page: a minimal HTML page with the app's heading
+@app.get("/", response_class=HTMLResponse)
+def home():
+    return "<!DOCTYPE html><html><body><h1>MES Assistant</h1></body></html>"
 
 
 # Health check: lets clients verify the service is running

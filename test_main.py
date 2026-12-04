@@ -10,6 +10,14 @@ from main import app
 client = TestClient(app)
 
 
+# GET / should return an HTML page with the "MES Assistant" heading
+def test_home_page():
+    response = client.get("/")
+    assert response.status_code == 200
+    assert "text/html" in response.headers["content-type"]
+    assert "MES Assistant" in response.text
+
+
 # GET /health should return 200 and {"status": "ok"}
 def test_health():
     response = client.get("/health")
